@@ -1,0 +1,11 @@
+{
+  "name": "notes-workflow",
+  "owner": { "name": "AIworkflow" },
+  "plugins": [
+    {
+      "name": "notes",
+      "source": "./",
+      "description": "Keep a project's decisions, learnings, research and tickets as Notes in its notes/ folder, readable in Obsidian."
+    }
+  ]
+}

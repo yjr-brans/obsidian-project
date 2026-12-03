@@ -1,0 +1,24 @@
+---
+name: end-session
+description: End-of-session pass that saves this session's lasting knowledge as Notes and brings the session's Ticket up to date. Use when the user says "wrap up", "we're done", "end of session", or agrees to end the session.
+---
+
+# End a session
+
+1. **Review this session** for anything worth keeping that isn't saved yet:
+   - decisions made, with their reasons
+   - things learned (gotchas, how something actually works)
+   - research findings
+   - new facts about Key things, or new Key things
+   - work that deserves a Ticket of its own
+
+   Skip trivia. Never save a Transcript or a session summary as a Note.
+
+2. **Save each one** with `save-note`. Don't ask in chat; decide yourself.
+
+3. **Ticket bookkeeping** for each Ticket this session worked on:
+   - add a dated `## Log` line: what was done, what's next
+   - update each step's status in `## Steps` and add agreed new steps
+   - set `status`: `review` if you think it's finished, `blocked` if it waits on something, otherwise leave it `active`
+
+4. **Report** in two or three lines: which Notes were saved or updated, which Tickets changed, and what's left open.
