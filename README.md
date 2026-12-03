@@ -4,17 +4,17 @@ A Claude Code plugin that keeps a project's knowledge in its own `notes/` folder
 
 ## Install (once)
 
-In Claude Code, type these two commands. Replace `<repo-url>` with this repo's git URL.
+In Claude Code, type these two commands:
 
 ```
-/plugin marketplace add <repo-url>
+/plugin marketplace add yjr-brans/obsidian-project
 /plugin install notes@notes-workflow
 ```
 
 Or from a terminal:
 
 ```
-claude plugin marketplace add <repo-url>
+claude plugin marketplace add yjr-brans/obsidian-project
 claude plugin install notes@notes-workflow
 ```
 
