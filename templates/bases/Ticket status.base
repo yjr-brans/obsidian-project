@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.path == this.file.path
+formulas:
+  state: 'if(status == "done", "🟢 done", if(status == "active", "🔵 active", if(status == "review", "🟠 review", if(status == "blocked", "🔴 blocked", "⚪ todo"))))'
+properties:
+  formula.state:
+    displayName: Status
+views:
+  - type: table
+    name: Status
+    order:
+      - formula.state
+    columnSize:
+      formula.state: 160

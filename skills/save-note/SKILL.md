@@ -14,7 +14,7 @@ Follow the **Notes**, **Saving Notes**, **Tickets** and **Links** sections of th
 4. **Title** (new Notes): a short, specific phrase in the Notes language. It is the file name, so leave out `/ \ : * ? " < > | # ^ [ ]`. Glob `**/<title>.md` to be sure it's unique.
 5. **Write only what was said or established** in the session or in the Project's own files. No explanations, numbers or reasoning of your own. One sentence from the user can be a one-sentence Note.
 6. **Link**: read the Project index's `## Key things`. Link the first mention of each. If the Note is about a Key thing it doesn't name, add a last line `About: [[Key thing]]`. Link nothing else.
-7. **Write the file** at `projects/<project>/notes/<type folder>/<title>.md`. For the first Note of a type, also add that type's section to the Project index from `${CLAUDE_PLUGIN_ROOT}/templates/type-section.md`.
+7. **Write the file** at `projects/<project>/notes/<type folder>/<title>.md`. For the first Note of a type, also add that type's section (an embed line) to the Project index from `${CLAUDE_PLUGIN_ROOT}/templates/type-section.md`.
 8. **Report** in one line: `Saved: <Type> *<title>*` (or `Updated: …`).
 
 ## Properties
@@ -68,17 +68,28 @@ Leave out `## Details` when there is nothing more than the insight.
 
 **ticket**: add `status: todo` (or `active` if work starts now) to the properties. Small: about one session, 3–8 steps. If the work is bigger, save several Tickets instead.
 ```markdown
+![[Ticket status.base]]
+
 ## Goal
 <what done looks like>
 
 ## Steps
 | Step | Status |
 |---|---|
-| <step> | todo |
+| <step> | ⚪ todo |
+
+## Decisions
+- none yet
+
+## Learnings
+- none yet
+
+## Research
+- none yet
 
 ## Log
 - YYYY-MM-DD: <created; why>
 ```
-`## Decisions`, `## Learnings` and `## Research` are added between Steps and Log when their first item comes up.
+The first line shows the Ticket's status with its colored marker. Replace `- none yet` with the first real item. In a Dutch Workspace it is `- nog niets`.
 
 **Any other type**: a short body that fits; keep the first line readable on its own.

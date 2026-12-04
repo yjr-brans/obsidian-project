@@ -32,7 +32,8 @@ Create what's missing; never remove anything.
 2. Copy `notes-rules.md` to `.claude/notes-rules.md`, overwriting an older copy.
 3. `Home.md` from `templates/home.md`, if it doesn't exist. In a Dutch Workspace, the headings are `Projecten` and `Te doen`. If `Home.md` exists but has no `## Todo` section, add it at the end.
 4. `projects/` folder.
-5. Report what was created or refreshed. A new Workspace: tell the user to open this folder as a Vault in Obsidian (1.9 or newer) and open `Home.md`. For a Project, they make an empty folder in `projects/`, open a Claude Code session in it, and run `/obsidian-project`.
+5. **Shared tables**: copy every file in `templates/bases/` to `bases/` in the Workspace if it isn't there yet. In a Dutch Workspace, translate the view names as the Language table says (keep the file names). Project indexes and Tickets embed these files, so each table lives once instead of in every Note.
+6. Report what was created or refreshed. A new Workspace: tell the user to open this folder as a Vault in Obsidian (1.9 or newer) and open `Home.md`. For a Project, they make an empty folder in `projects/`, open a Claude Code session in it, and run `/obsidian-project`.
 
 ## 3. Project
 
@@ -40,7 +41,8 @@ Read the Notes language from the Workspace `CLAUDE.md`. Templates are English: t
 
 **Already set up** (`notes/<name>.md` exists, perhaps from a colleague in a cloned repo): don't add or change Notes. Only:
 - do steps 3d and 3e;
-- bring the index's tables up to date. Replace a `## Tickets` table that has no `formula.state` with the current one from `templates/project-index.md`. Replace a type section that still shows `date` as a column, or doesn't start with its checkbox, with the one from `templates/type-section.md`. Leave current tables alone, so the user's own column widths stay.
+- bring the index's tables up to date: replace every inline ```` ```base ```` table under `## Tickets`, `## Decisions`, `## Learnings` and `## Research` with the embed line (`![[Tickets.base]]`, …) from `templates/project-index.md` and `templates/type-section.md`. Other types: move their table into a shared `bases/<Plural>.base` as `type-section.md` says.
+- bring every Ticket up to the body in the rules: add `![[Ticket status.base]]` as its first line, add the missing `## Decisions`, `## Learnings` and `## Research` headings, and give each step status its marker (`done` → `🟢 done`).
 - add `description:` to the index properties if it's missing, from its first line.
 
 Then report and stop.

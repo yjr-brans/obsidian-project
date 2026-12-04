@@ -11,6 +11,7 @@ This file comes from the `notes` Claude Code plugin. A Workspace holds a copy at
 ├── CLAUDE.md                  ← imports these rules; says the Notes language
 ├── .claude/notes-rules.md     ← these rules (a copy from the plugin)
 ├── Home.md                    ← every Project's dashboard, and a Todo checklist
+├── bases/                     ← the shared tables (.base files) that indexes and Tickets embed
 └── projects/<name>/           ← one Project per folder, usually its own git repo
     ├── CLAUDE.local.md        ← personal, git-excluded; imports the Project index
     └── notes/
@@ -54,6 +55,7 @@ The Workspace `CLAUDE.md` says `Notes language: English` or `Notes language: Dut
 | views: Open, All, Active, Review, Blocked, Todo, Done | Open, Alles, Actief, Review, Geblokkeerd, Te doen, Klaar |
 | labels: done, active, review, blocked, todo | klaar, actief, review, geblokkeerd, te doen |
 | Projects / Todo (on Home) | Projecten / Te doen |
+| none yet | nog niets |
 
 ## Notes
 
@@ -118,17 +120,22 @@ A **Ticket** (`type: ticket`, in `tickets/`) is one piece of work. It has `statu
 Body, in this order:
 
 ```markdown
+![[Ticket status.base]]
+
 ## Goal
 <what done looks like>
 
 ## Steps
 | Step | Status |
 |---|---|
-| Write the file format | done |
-| Parser reads it | active |
+| Write the file format | 🟢 done |
+| Parser reads it | 🔵 active |
 
 ## Decisions
 - <what was chosen for this Ticket>: <why>; not <alternative>, because <reason>
+
+## Learnings
+- none yet
 
 ## Research
 - <finding> (<source>)
@@ -137,8 +144,9 @@ Body, in this order:
 - YYYY-MM-DD: <what was done, what's next>
 ```
 
-- `## Decisions`, `## Research` and `## Learnings` hold what is about this Ticket only (see "Ticket or Project?"). Add a section when its first item comes up, not before.
-- Steps live only in Tickets, never on the Project index. Each step has the same statuses as a Ticket.
+- The first line shows the Ticket's `status` with its colored marker. Change the property, never that line.
+- `## Decisions`, `## Learnings` and `## Research` hold what is about this Ticket only (see "Ticket or Project?"). Every Ticket has all three; an empty one says `- none yet`. A Ticket may also link Project-wide Notes its work produced there.
+- Steps live only in Tickets, never on the Project index. Each step has the same statuses as a Ticket, written with their marker: 🟢 done, 🔵 active, 🟠 review, 🔴 blocked, ⚪ todo.
 - Create a Ticket when a piece of work will span sessions or the user asks for one.
 - When you start working on a Ticket, set it `active`. When you think it's finished, set it `review`. Only the user (or you, on their word) sets `done`. Use `blocked` with a Log line saying what it waits on.
 - When a session works on something that has a Ticket, keep its Log, Steps and sections current. The Ticket is the memory between sessions.

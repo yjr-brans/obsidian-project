@@ -1,0 +1,16 @@
+filters:
+  and:
+    - type == "learning"
+    - file.inFolder(this.file.folder)
+views:
+  - type: table
+    name: Learnings
+    order:
+      - remove
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+    columnSize:
+      note.remove: 70
+      file.name: 520

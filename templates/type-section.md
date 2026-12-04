@@ -1,47 +1,12 @@
-Section for a Note type on the Project index, added after `## Tickets` with the type's first Note. The heading is the type's plural in the Notes language. The checkbox column comes first; the date is used for sorting but not shown.
+Section for a Note type on the Project index, added after `## Tickets` with the type's first Note. The heading is the type's plural in the Notes language.
 
-````markdown
+For Decisions, Learnings and Research the table is a shared file in the Workspace's `bases/` folder, so the section is two lines:
+
+```markdown
 ## Learnings
-```base
-filters:
-  and:
-    - type == "learning"
-    - project == "<project>"
-views:
-  - type: table
-    name: Learnings
-    order:
-      - remove
-      - file.name
-    sort:
-      - property: date
-        direction: DESC
-    columnSize:
-      note.remove: 70
-      file.name: 520
+![[Learnings.base]]
 ```
-````
 
-For **Decisions**, the checkbox column is `revoke`:
+The shared file filters on the folder of the Note that embeds it, so the same file serves every Project.
 
-````markdown
-## Decisions
-```base
-filters:
-  and:
-    - type == "decision"
-    - project == "<project>"
-views:
-  - type: table
-    name: Decisions
-    order:
-      - revoke
-      - file.name
-    sort:
-      - property: date
-        direction: DESC
-    columnSize:
-      note.revoke: 70
-      file.name: 520
-```
-````
+For any other type, make a shared file for it the same way: copy `bases/Learnings.base` to `bases/<Plural>.base` in the Workspace, change the `type ==` line and the view name, and embed it. The checkbox column comes first; the date is used for sorting but not shown.
