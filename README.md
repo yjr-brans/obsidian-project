@@ -1,5 +1,7 @@
 # notes: project Notes for Claude Code
 
+Version 0.1.3
+
 A Claude Code plugin that keeps each project's knowledge in its own `notes/` folder: decisions and why, how things work, research, and small tickets for ongoing work. Claude writes the Notes as you work. You read them in Obsidian: all your projects sit in one folder (the **Workspace**), which you open as one Vault. `Home.md` links to every project's dashboard.
 
 ```
@@ -34,7 +36,7 @@ Run it again at any time to refresh the rules and the dashboard tables. If you c
 ## Use it
 
 - **In Claude**: just work. Say "wrap up" at the end of a session, or "tidy notes" to clean up.
-- **In Obsidian** (1.9 or newer): open `Home.md`, then a project's dashboard. In any Note you can tick `remove` (`revoke` on a decision) or write an instruction in the `claude` field. The next Claude session handles it.
+- **In Obsidian** (1.9 or newer): open `Home.md` for every project's dashboard and the Notes changed last, then a project's dashboard. In any Note you can tick `remove` (`revoke` on a decision) or write an instruction in the `claude` field; in a ticket, tick `compact-log` to shorten a long log. The next Claude session handles it.
 
 ## Update
 
@@ -55,4 +57,4 @@ Een Claude Code-plugin die de kennis van elk project bewaart als Notes in de map
 - **Workspace maken**: open een lege map in Claude Code en typ `/obsidian-project`. Kies daar Nederlands: Claude schrijft de Notes en dashboards dan in het Nederlands.
 - **Nieuw project**: maak een lege map in `projects/`, open die in Claude Code en typ `/obsidian-project`. Er worden geen vragen gesteld; beschrijf het project daarna in een eigen sessie.
 - **Bestaand project**: verplaats de map eerst naar `projects/` en typ daar `/obsidian-project`. Claude leest de inhoud, stelt vragen en maakt een startdashboard.
-- **Gebruik**: zeg "wrap up" aan het eind van een sessie, of "tidy notes" om op te ruimen. In Obsidian kun je bij elke Note `remove` aanvinken of een opdracht in het veld `claude` zetten.
+- **Gebruik**: zeg "wrap up" aan het eind van een sessie, of "tidy notes" om op te ruimen. In Obsidian kun je bij elke Note `remove` aanvinken of een opdracht in het veld `claude` zetten, en bij een ticket `compact-log` aanvinken om een lang logboek in te korten.

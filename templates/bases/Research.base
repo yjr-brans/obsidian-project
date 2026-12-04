@@ -2,6 +2,7 @@ filters:
   and:
     - type == "research"
     - file.inFolder(this.file.folder)
+    - ticket.isEmpty()
 views:
   - type: table
     name: Research

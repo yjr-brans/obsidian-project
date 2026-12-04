@@ -30,9 +30,9 @@ Create what's missing; never remove anything.
 
 1. `CLAUDE.md` from `templates/workspace-CLAUDE.md`, with the chosen language. If a `CLAUDE.md` exists, keep it. If it doesn't import a `notes-rules.md` yet, add the language line and `@.claude/notes-rules.md` to it. If it already imports one from somewhere else, leave that import alone.
 2. Copy `notes-rules.md` to `.claude/notes-rules.md`, overwriting an older copy.
-3. `Home.md` from `templates/home.md`, if it doesn't exist. In a Dutch Workspace, the headings are `Projecten` and `Te doen`. If `Home.md` exists but has no `## Todo` section, add it at the end.
+3. `Home.md` from `templates/home.md`, if it doesn't exist. In a Dutch Workspace, the headings are `Projecten`, `Recent` and `Te doen`. If `Home.md` exists, add what's missing from the template: the `## Recent` section with its table before `## Todo`, and `## Todo` at the end.
 4. `projects/` folder.
-5. **Shared tables**: copy every file in `templates/bases/` to `bases/` in the Workspace if it isn't there yet. In a Dutch Workspace, translate the view names as the Language table says (keep the file names). Project indexes and Tickets embed these files, so each table lives once instead of in every Note.
+5. **Shared tables**: copy every file in `templates/bases/` to `bases/` in the Workspace, overwriting older copies (the plugin owns them). In a Dutch Workspace, translate the view names as the Language table says (keep the file names). Leave other `.base` files in `bases/` alone, except `Ticket status.base`, which is no longer used: move it to the Recycle Bin. Project indexes and Tickets embed these files, so each table lives once instead of in every Note.
 6. Report what was created or refreshed. A new Workspace: tell the user to open this folder as a Vault in Obsidian (1.9 or newer) and open `Home.md`. For a Project, they make an empty folder in `projects/`, open a Claude Code session in it, and run `/obsidian-project`.
 
 ## 3. Project
@@ -42,7 +42,8 @@ Read the Notes language from the Workspace `CLAUDE.md`. Templates are English: t
 **Already set up** (`notes/<name>.md` exists, perhaps from a colleague in a cloned repo): don't add or change Notes. Only:
 - do steps 3d and 3e;
 - bring the index's tables up to date: replace every inline ```` ```base ```` table under `## Tickets`, `## Decisions`, `## Learnings` and `## Research` with the embed line (`![[Tickets.base]]`, …) from `templates/project-index.md` and `templates/type-section.md`. Other types: move their table into a shared `bases/<Plural>.base` as `type-section.md` says.
-- bring every Ticket up to the body in the rules: add `![[Ticket status.base]]` as its first line, add the missing `## Decisions`, `## Learnings` and `## Research` headings, and give each step status its marker (`done` → `🟢 done`).
+- bring every Ticket up to the body in the rules: remove a `![[Ticket status.base]]` line, add `compact-log: false` to its properties, give each step status its marker (`done` → `🟢 done`), and make `## Decisions`, `## Learnings` and `## Research` the `Ticket notes.base` embeds. Items written under those headings become Notes: each item that is a `[[link]]` moves to the Ticket's Log (a line `- <today>: Produced [[…]]`), and each written-out item becomes its own Note with `ticket: "[[<Ticket title>]]"` (save-note bodies). This is the one case where the refresh adds Notes.
+- group the Key things: give every `key` Note a `group` and turn the index's `## Key things` into the grouped list the rules show.
 - add `description:` to the index properties if it's missing, from its first line.
 
 Then report and stop.
@@ -64,7 +65,7 @@ The goal is a starting picture that gives a later session the whole context: wha
 4. **Show the plan in chat** in a few lines: the description, the Key things, the Tickets, and the Decisions/Learnings you'll save. Then write it without waiting, unless the user asked to review first.
 
 ### 3c. Project index
-`notes/<name>.md` from `templates/project-index.md`, with the description from 3b (or empty) and the Key things list (or no list items yet).
+`notes/<name>.md` from `templates/project-index.md`, with the description from 3b (or empty) and the Key things list grouped as the rules show (or no list items yet).
 
 ### 3d. `CLAUDE.local.md`
 Create it, or add the missing lines to an existing one without removing anything:

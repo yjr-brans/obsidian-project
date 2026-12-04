@@ -15,10 +15,10 @@ user-invocable: false
 
    Skip trivia. Never save a Transcript or a session summary as a Note.
 
-2. **Save each one** with `save-note`. Don't ask in chat; decide yourself. What only matters for one Ticket goes into that Ticket, not into a separate Note.
+2. **Save each one** with `save-note`. Don't ask in chat; decide yourself. What only matters for one Ticket gets that Ticket in its `ticket` property.
 
 3. **Ticket bookkeeping** for each Ticket this session worked on:
-   - add a dated `## Log` line: what was done, what's next
+   - add a dated `## Log` line: what was done, what's next, and a link to each Project-wide Note the work produced
    - update each step's status in `## Steps` and add agreed new steps
    - **too big?** If it now has more than about 8 steps, or the remaining work clearly needs several sessions, split the remaining work into new small Tickets and link them from the Log
    - set `status`: `review` if you think it's finished, `blocked` if it waits on something, otherwise leave it `active`

@@ -2,6 +2,7 @@ filters:
   and:
     - type == "learning"
     - file.inFolder(this.file.folder)
+    - ticket.isEmpty()
 views:
   - type: table
     name: Learnings

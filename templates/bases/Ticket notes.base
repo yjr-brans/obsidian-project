@@ -1,0 +1,57 @@
+filters:
+  and:
+    - file.path != this.file.path
+    - or:
+        - file.hasLink(this.file)
+        - this.file.hasLink(file)
+views:
+  - type: table
+    name: Decisions
+    filters: type == "decision"
+    order:
+      - revoke
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+    columnSize:
+      note.revoke: 70
+      file.name: 520
+  - type: table
+    name: Learnings
+    filters: type == "learning"
+    order:
+      - remove
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+    columnSize:
+      note.remove: 70
+      file.name: 520
+  - type: table
+    name: Research
+    filters: type == "research"
+    order:
+      - remove
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+    columnSize:
+      note.remove: 70
+      file.name: 520
+  - type: table
+    name: Key things
+    filters: type == "key"
+    order:
+      - remove
+      - file.name
+      - group
+    sort:
+      - property: group
+        direction: ASC
+    columnSize:
+      note.remove: 70
+      file.name: 520
+      note.group: 130
