@@ -1,9 +1,8 @@
 filters:
   and:
     - file.path != this.file.path
-    - or:
-        - file.hasLink(this.file)
-        - this.file.hasLink(file)
+    - "!ticket.isEmpty()"
+    - file.hasLink(this.file)
 views:
   - type: table
     name: Decisions

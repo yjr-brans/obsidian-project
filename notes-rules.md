@@ -10,7 +10,7 @@ This file comes from the `notes` Claude Code plugin. A Workspace holds a copy at
 <Workspace>/                   ← one folder = one Obsidian Vault
 ├── CLAUDE.md                  ← imports these rules; says the Notes language
 ├── .claude/notes-rules.md     ← these rules (a copy from the plugin)
-├── Home.md                    ← every Project's dashboard, recent work, and a Todo checklist
+├── Home.md                    ← every Project's dashboard, a Recent table of work, and a Todo checklist
 ├── bases/                     ← the shared tables (.base files) that indexes and Tickets embed
 └── projects/<name>/           ← one Project per folder, usually its own git repo
     ├── CLAUDE.local.md        ← personal, git-excluded; imports the Project index
@@ -23,7 +23,7 @@ This file comes from the `notes` Claude Code plugin. A Workspace holds a copy at
 - **Every Project lives in `projects/`.** Claude Code loads the Workspace `CLAUDE.md` in every session below it, so the rules apply to every Project.
 - **A session in a Project folder** works on that Project. Its index is loaded through `CLAUDE.local.md`.
 - **A session at the Workspace root** works across Projects, for example to compare two related ones. Read `Home.md` and the indexes of the Projects involved first. Every Note still belongs to exactly one Project. Save it in the Project it is about, or ask if that's unclear.
-- **Home's `## Recent`** is a table of the Notes changed last, across all Projects. It fills itself from the files' modified time; nothing to maintain.
+- **Home's `## Recent`** is a table of the work done lately, across all Projects: `| Project | Date | Note |`, newest row on top. Claude writes it: **one row per piece of work, never one per Note.** Importing a Project with forty Notes is one row (`| xyz | 2026-12-04 | [[xyz]] imported |`); a session that saved a Decision and updated a Ticket is one row linking the main Note (usually the Ticket). The Note column links that Note, with a few words on what happened. When a later change in the same session belongs to the same work, update its row instead of adding one. Keep 15 rows; drop the oldest.
 - **Home's `## Todo`** is the user's own checklist for loose todos that aren't Tickets (`- [ ] …`). When the user asks to put something on the todo list, add it there; tick it (`- [x]`) when the user says it's done or you finished it in a session. Remove ticked items only when the user asks. It never replaces a Project's Tickets.
 - Folders are storage only. The user navigates from `Home.md` and the Project indexes by links and tables.
 
@@ -56,6 +56,7 @@ The Workspace `CLAUDE.md` says `Notes language: English` or `Notes language: Dut
 | views: Open, All, Active, Review, Blocked, Todo, Done | Open, Alles, Actief, Review, Geblokkeerd, Te doen, Klaar |
 | labels: done, active, review, blocked, todo | klaar, actief, review, geblokkeerd, te doen |
 | Projects / Recent / Todo (on Home) | Projecten / Recent / Te doen |
+| Recent columns: Project / Date / Note | Project / Datum / Note |
 | Key things view in a Ticket | Belangrijke zaken |
 
 ## Notes
@@ -88,8 +89,8 @@ The Project index has `type: index`, `project`, `date` and `description` (one se
 - **Decisions are the most valuable knowledge.** Whenever the user picks between options, rejects an approach, or sets a direction ("let's do X instead", "no, that doesn't work"), record a Decision right away, with the reason and the alternatives that lost. Don't wait for the end of the session.
 - **Ticket or Project?** Before saving a decision, learning, research finding or Key thing, decide whether it matters beyond the current Ticket. Either way it is its own Note, in its type folder.
   - **Only for this Ticket** (how to do one step, a choice that only shapes this piece of work, a datasheet only this work needs): give the Note `ticket: "[[<Ticket title>]]"`. It shows in that Ticket's tables, not on the Project index.
-  - **For the whole Project** (still true after the Ticket is done, other work depends on it): no `ticket` property. It shows on the Project index. If a Ticket's work produced it, the Ticket's Log line links it, which also puts it in the Ticket's tables.
-  - When in doubt, make it Ticket-only. The index holds only what is true for the whole Project, so it stays short.
+  - **For the whole Project** (still true after the Ticket is done, other work depends on it): no `ticket` property. It shows on the Project index only, never in a Ticket's tables. If a Ticket's work produced it, the Ticket's Log line may link it.
+  - A Note shows in exactly one place: its Ticket or the Project index, never both. When in doubt, make it Ticket-only. The index holds only what is true for the whole Project, so it stays short.
 - **The Project index only shows sections that have Notes.** With the first Note of a type, add that type's section to the index (template in `save-note`).
 - Never store Transcripts, raw logs or session dumps as Notes.
 
@@ -98,6 +99,7 @@ The Project index has `type: index`, `project`, `date` and `description` (one se
 **You decide what is worth keeping, and write it directly** with `save-note`. Don't ask in chat whether to save something.
 
 - Save what will matter in a later session: decisions, learnings, findings, facts about Key things. Skip trivia and anything the code or git history already says.
+- After a piece of work that changed Notes, add or update its one row in Home's `## Recent` (see Workspace).
 - After saving, mention it in one line: `Saved: Decision *…*` (or `Updated:` / `Removed:`, or `Added to Ticket *…*: decision …`).
 - Prefer updating an existing Note over adding a near-duplicate.
 - Don't commit or push anything unless the user asks.
@@ -148,14 +150,14 @@ Body, in this order:
 ```
 
 - The Ticket's own status is the `status` property (shown on the Project index). Its steps carry their status in `## Steps`.
-- `## Decisions`, `## Learnings` and `## Research` are tables of the Notes that belong to this Ticket (`ticket` property) or that the Ticket links, such as a Project-wide Note linked from its Log. Every Ticket has all three, even while empty. Never write items under them by hand.
+- `## Decisions`, `## Learnings` and `## Research` are tables of the Notes that belong to this Ticket (`ticket` property), and only those: a Project-wide Note stays on the index even when the Ticket links it. Every Ticket has all three, even while empty. Never write items under them by hand.
 - `## Key things` (`![[Ticket notes.base#Key things]]`) goes after `## Goal` once the Ticket has a Key thing of its own (see Links).
 - Steps live only in Tickets, never on the Project index. Each step has the same statuses as a Ticket, written with their marker: 🟢 done, 🔵 active, 🟠 review, 🔴 blocked, ⚪ todo.
 - Create a Ticket when a piece of work will span sessions or the user asks for one.
 - When you start working on a Ticket, set it `active`. When you think it's finished, set it `review`. Only the user (or you, on their word) sets `done`. Use `blocked` with a Log line saying what it waits on.
 - When a session works on something that has a Ticket, keep its Log, Steps and Notes current. The Ticket is the memory between sessions.
 - **Long Logs**: the user ticks `compact-log` to shorten a Ticket's Log (see Requests from Obsidian). Don't compact a Log on your own.
-- **Done Tickets are kept.** Never remove one unless the user asks. When a Ticket goes to `done`, check its Notes. A Note that turned out to matter for the whole Project loses its `ticket` property, and the Ticket's last Log line links it so it stays in the Ticket's tables.
+- **Done Tickets are kept.** Never remove one unless the user asks. When a Ticket goes to `done`, check its Notes. A Note that turned out to matter for the whole Project loses its `ticket` property, which moves it from the Ticket's tables to the index; the Ticket's last Log line links it.
 
 ## Links
 

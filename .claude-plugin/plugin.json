@@ -1,5 +1,5 @@
 {
   "name": "notes",
   "description": "Keep each project's decisions, learnings, research and small tickets as Notes, in one Obsidian Workspace with a dashboard per project. Set a folder up with /obsidian-project.",
-  "version": "0.1.3"
+  "version": "0.2"
 }

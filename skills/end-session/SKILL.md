@@ -23,4 +23,6 @@ user-invocable: false
    - **too big?** If it now has more than about 8 steps, or the remaining work clearly needs several sessions, split the remaining work into new small Tickets and link them from the Log
    - set `status`: `review` if you think it's finished, `blocked` if it waits on something, otherwise leave it `active`
 
-4. **Report** in two or three lines: which Notes were saved or updated, which Tickets changed or were split, and what's left open.
+4. **Home's `## Recent`**: make sure each piece of work this session did has its one row (see the rules), not a row per Note.
+
+5. **Report** in two or three lines: which Notes were saved or updated, which Tickets changed or were split, and what's left open.

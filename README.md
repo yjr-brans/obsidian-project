@@ -1,6 +1,6 @@
 # notes: project Notes for Claude Code
 
-Version 0.1.3
+Version 0.2
 
 A Claude Code plugin that keeps each project's knowledge in its own `notes/` folder: decisions and why, how things work, research, and small tickets for ongoing work. Claude writes the Notes as you work. You read them in Obsidian: all your projects sit in one folder (the **Workspace**), which you open as one Vault. `Home.md` links to every project's dashboard.
 
@@ -36,7 +36,7 @@ Run it again at any time to refresh the rules and the dashboard tables. If you c
 ## Use it
 
 - **In Claude**: just work. Say "wrap up" at the end of a session, or "tidy notes" to clean up.
-- **In Obsidian** (1.9 or newer): open `Home.md` for every project's dashboard and the Notes changed last, then a project's dashboard. In any Note you can tick `remove` (`revoke` on a decision) or write an instruction in the `claude` field; in a ticket, tick `compact-log` to shorten a long log. The next Claude session handles it.
+- **In Obsidian** (1.9 or newer): open `Home.md` for every project's dashboard and the work done lately, then a project's dashboard. In any Note you can tick `remove` (`revoke` on a decision) or write an instruction in the `claude` field; in a ticket, tick `compact-log` to shorten a long log. The next Claude session handles it.
 
 ## Update
 
