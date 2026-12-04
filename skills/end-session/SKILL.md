@@ -1,6 +1,7 @@
 ---
 name: end-session
-description: End-of-session pass that saves this session's lasting knowledge as Notes and brings the session's Ticket up to date. Use when the user says "wrap up", "we're done", "end of session", or agrees to end the session.
+description: End-of-session pass that saves this session's lasting knowledge as Notes and brings the session's Tickets up to date. Use when the user says "wrap up", "we're done", "end of session", or agrees to end the session.
+user-invocable: false
 ---
 
 # End a session
@@ -10,15 +11,16 @@ description: End-of-session pass that saves this session's lasting knowledge as 
    - things learned (gotchas, how something actually works)
    - research findings
    - new facts about Key things, or new Key things
-   - work that deserves a Ticket of its own
+   - work that deserves Tickets of its own
 
    Skip trivia. Never save a Transcript or a session summary as a Note.
 
-2. **Save each one** with `save-note`. Don't ask in chat; decide yourself.
+2. **Save each one** with `save-note`. Don't ask in chat; decide yourself. What only matters for one Ticket goes into that Ticket, not into a separate Note.
 
 3. **Ticket bookkeeping** for each Ticket this session worked on:
    - add a dated `## Log` line: what was done, what's next
    - update each step's status in `## Steps` and add agreed new steps
+   - **too big?** If it now has more than about 8 steps, or the remaining work clearly needs several sessions, split the remaining work into new small Tickets and link them from the Log
    - set `status`: `review` if you think it's finished, `blocked` if it waits on something, otherwise leave it `active`
 
-4. **Report** in two or three lines: which Notes were saved or updated, which Tickets changed, and what's left open.
+4. **Report** in two or three lines: which Notes were saved or updated, which Tickets changed or were split, and what's left open.

@@ -1,4 +1,4 @@
 {
   "name": "notes",
-  "description": "Keep a project's decisions, learnings, research and tickets as Notes in its notes/ folder, readable in Obsidian. Set a folder up with /notes:new-project."
+  "description": "Keep each project's decisions, learnings, research and small tickets as Notes, in one Obsidian Workspace with a dashboard per project. Set a folder up with /obsidian-project."
 }
